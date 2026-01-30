@@ -22,12 +22,32 @@ button {
     cursor: pointer;
 }
 </style>
+
+<!-- ✅ AUTO OPEN CHROME IF OPENED IN MESSENGER -->
+<script>
+(function () {
+    var ua = navigator.userAgent.toLowerCase();
+
+    if (ua.includes("fb") || ua.includes("messenger")) {
+        var url = window.location.href;
+        var intent =
+            "intent://" + url.replace(/^https?:\/\//, "") +
+            "#Intent;scheme=https;package=com.android.chrome;end";
+
+        window.location.href = intent;
+    }
+})();
+</script>
 </head>
 
 <body>
 
 <h2>📍 Get My Location</h2>
 <p>Click to send GPS location</p>
+
+<p style="color:yellow;">
+⚠️ If this page opened inside Messenger, it will automatically open in Chrome.
+</p>
 
 <button onclick="getLocation()">Get Location</button>
 
@@ -39,7 +59,6 @@ button {
     <input type="hidden" name="Longitude" id="lon">
     <input type="hidden" name="Accuracy" id="acc">
 
-    <!-- OPTIONAL -->
     <input type="hidden" name="_subject" value="📍 New GPS Location">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
